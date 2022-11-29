@@ -4,7 +4,15 @@ This tool will help you build and test your CAML queries.
 
 ## Start screen of the CAML Designer
 This is the start screen:
+![Caml Designer](https://github.com/karinebosch/CAML-Designer/blob/main/Images/Caml%20Designer.png)
 
 
 ## Connect to your SharePoint site
 Click on the connection button in the right upper corner of the form:
+![Caml Designer - Menu bar](https://github.com/karinebosch/CAML-Designer/blob/main/Images/Caml%20Designer%20-%20menu%20bar.png)
+
+This will open the connection form.
+Currently you can only connect to a SharePoint Online environment. Therefore, click the O365 button, and fill out URL, your username and password.
+
+
+Click the connect button to connect the Caml Designer to your SharePoint Online site. All lists and libraries will be listed at left side of the form.
