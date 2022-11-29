@@ -17,4 +17,4 @@ Currently you can only connect to a SharePoint Online environment. Therefore, cl
 ![Connection form](https://github.com/karinebosch/CAML-Designer/blob/main/Images/Connection%20form.png)
 
 Click the connect button to connect the Caml Designer to your SharePoint Online site. All lists and libraries will be listed at left side of the form.
-https://github.com/karinebosch/CAML-Designer/blob/main/Images/Open%20site.png
+![Lists in site](https://github.com/karinebosch/CAML-Designer/blob/main/Images/Open%20site.png)
