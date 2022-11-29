@@ -3,7 +3,8 @@ CAML (Collaborative Application Markup Language) is an XML-based query language 
 This tool will help you build and test your CAML queries. 
 
 ## Start screen of the CAML Designer
-x
+This is the start screen:
 
-Connect to your SharePoint site
-x
+
+## Connect to your SharePoint site
+Click on the connection button in the right upper corner of the form:
