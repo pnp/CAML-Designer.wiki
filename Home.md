@@ -6,6 +6,8 @@ This tool will help you build and test your CAML queries.
 This is the start screen:
 ![Caml Designer](https://github.com/karinebosch/CAML-Designer/blob/main/Images/Caml%20Designer.png)
 
+You can connect to SharePoint Online, SharePoint 2019, SharePoint 2016 and SharePoint 2013 through the Client Object model. For the older versions of SharePoint you have to connect through the Web Services of SharePoint. 
+
 
 ## Connect to your SharePoint site
 Click on the connection button in the right upper corner of the form:
