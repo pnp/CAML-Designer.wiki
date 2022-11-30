@@ -2,11 +2,11 @@
 CAML (Collaborative Application Markup Language) is an XML-based query language that helps you querying lists and libraries in any version of SharePoint since SharePoint 2003. 
 This tool will help you build and test your CAML queries. 
 
+You can connect to SharePoint Online, SharePoint 2019, SharePoint 2016 and SharePoint 2013 through the Client Object model. For the older versions of SharePoint you have to connect through the Web Services of SharePoint. 
+
 ## Start screen of the CAML Designer
 This is the start screen:
 ![Caml Designer](https://github.com/karinebosch/CAML-Designer/blob/main/Images/Caml%20Designer.png)
-
-You can connect to SharePoint Online, SharePoint 2019, SharePoint 2016 and SharePoint 2013 through the Client Object model. For the older versions of SharePoint you have to connect through the Web Services of SharePoint. 
 
 
 ## Connect to your SharePoint site
