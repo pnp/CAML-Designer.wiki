@@ -79,9 +79,10 @@ Click the field in the left panel on which you want to sort and drag it to the r
 
 While you are building the sort order by clicking around, you will see your CAML query evoluate at the bottom of the screen. When in first instance the Last Name field is added, the CAML looks like the following:
 
-`<OrderBy>`
-  `<FieldRef Name='Title' />`
-`</OrderBy>`
+``<OrderBy>
+   <FieldRef Name='Title' />
+</OrderBy>``
+
 While the available list fields are displayed with their display name, the internal name of the field is used to build the OrderBy clause.
 
 If no sort order is specified, the result set will be ordered in ascending order.
@@ -92,6 +93,7 @@ Select a second field from the left panel if you want to sort on more than one f
   `<FieldRef Name='Title' />`
   `<FieldRef Name='Company' /> `
 `</OrderBy>`
+
 If you want to sort in descending order, click on the image next to the field name in the right panel and your CAML will look like this:
 
 `<OrderBy>`
