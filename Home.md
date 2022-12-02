@@ -54,7 +54,7 @@ To be able to construct a CAML query, you have to select a list from the treevie
 Each clause will be documented in detail in the following sections, and how you can use the CAML Designer to build up each of these clauses.
 
 The lower panel contains tabs to list the different code snippets based on the CAML query that is constructed in the upper panel. Following code snippets are provided:
-* The **Caml **tab shows you the pure CAML query.
+* The **Caml** tab shows you the pure CAML query.
 * The **Server OM** tab will show you a code snippet using the server-side object model to execute your CAML query.
 * The **CSOM .NET** tab will contain a code snippet that you can use when developing f.e. a WPF application that needs to connect to a SharePoint site.
 * The **CSOM Rest** tab will contain a code snippet that retrieves data from SharePoint using REST.
