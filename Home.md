@@ -24,11 +24,43 @@ If you click the O365 button, you will have to fill out a username and password 
 ![Connection form](https://github.com/karinebosch/CAML-Designer/blob/main/Images/Connection%20form.png)
 
 When you enter a URL, a small pre-check is done. If you entered a wrong URL, meaning a URL that can’t be found by the CAML Designer, you get following error message:
-<image>
+![invalid URL](https://github.com/karinebosch/CAML-Designer/blob/main/Images/error%20-%20invalid%20URL.png)
 
 If you enter credentials that cannot be accepted by the SharePoint site you want to access, you get the following error message:
-<image>
-
+![invalid credentials](https://github.com/karinebosch/CAML-Designer/blob/main/Images/error%20-%20invalid%20credentials.png)
 
 Click the connect button to connect the Caml Designer to your SharePoint site. All lists and libraries will be listed at left side of the form.
 ![Lists in site](https://github.com/karinebosch/CAML-Designer/blob/main/Images/Open%20site.png)
+
+The CAML Designer stores recent connections. You can clear the history by clicking the "Settings" button:
+![Settings button](https://github.com/karinebosch/CAML-Designer/blob/main/Images/cd2013-settings-button.png)
+
+and then click the "Clear History" button:
+![Clear history](https://github.com/karinebosch/CAML-Designer/blob/main/Images/clear-history.png)
+
+## Start to build queries
+Expand the treeview to see all the lists:
+![List treeview](https://github.com/karinebosch/CAML-Designer/blob/main/Images/sharepoint-lists-treeview2.png)
+
+The right pane is divided in two parts: an upper part where you can construct your query and a lower part where you can view the CAML query. You can also view code snippets for the different object models with which you can query SharePoint lists.
+
+To construct your query, you can toggle the tabs in the upper panel:
+* **ViewFields**: toggle this button if you want to define the columns that you want to be returned in your result set (it corresponds to the SELECT clause of a SQL query).
+* **Where**: toggle this button if you want to define one or more filters.
+* **OrderBy**: toggle this button if you want your result set to be sorted.
+* **Query Options**: toggle this button if you want to set additional query options.
+To be able to construct a CAML query, you have to select a list from the treeview. Each tab contains a panel that gets populated with available fields from the selected list.
+
+Each clause will be documented in detail in the following sections, and how you can use the CAML Designer to build up each of these clauses.
+
+The lower panel contains tabs to list the different code snippets based on the CAML query that is constructed in the upper panel. Following code snippets are provided:
+* The **Caml **tab shows you the pure CAML query.
+* The **Server OM** tab will show you a code snippet using the server-side object model to execute your CAML query.
+* The **CSOM .NET** tab will contain a code snippet that you can use when developing f.e. a WPF application that needs to connect to a SharePoint site.
+* The **CSOM Rest** tab will contain a code snippet that retrieves data from SharePoint using REST.
+* The **web services** tab will display a code snippet that executes the CAML query using the lists.asmx web service.
+* The **PowerShell** tab will display a code snippet that executes the CAML query using PowerShell.
+
+No other types of code snippets are available yet. Code snippets are only provided in C#.
+
+
