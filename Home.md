@@ -63,4 +63,18 @@ The lower panel contains tabs to list the different code snippets based on the C
 
 No other types of code snippets are available yet. Code snippets are only provided in C#.
 
+### Hidden fields
+In some cases you want to build a filter based on a value in a hidden field. By default the CAML Designer doesn’t show hidden fields. To solve this issue we added the check box “Show hidden fields” to the user interface just above the list treeview. By default the hidden fields are not displayed, but you can click this check box to get them displayed.
+![Show hidden fields](https://github.com/karinebosch/CAML-Designer/blob/main/Images/show-hidden-fields.png)
+
+### Long Display Names
+One of our users als reported that there were issues with long display names. It would ask a lot of redesign to have this properly displayed so we chose to add a tooltip that shows the complete display name. We hope that this suits your needs.
+![Long display names](https://github.com/karinebosch/CAML-Designer/blob/main/Images/long-display-names.png)
+
+## The OrderBy Clause
+If you need a sorted result set, you have to define a sort order. To define a sort order  for your query, you have to click the Order By tab in the upper panel.
+
+Click the field in the left panel on which you want to sort and drag it to the right of the panel. The field will appear in the right panel with an image indicating the sort order. Just click the image if you want to change the sort order.
+![OrderBy clause](https://github.com/karinebosch/CAML-Designer/blob/main/Images/cd2013-orderby.png)
+
 
