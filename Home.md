@@ -77,4 +77,31 @@ If you need a sorted result set, you have to define a sort order. To define a so
 Click the field in the left panel on which you want to sort and drag it to the right of the panel. The field will appear in the right panel with an image indicating the sort order. Just click the image if you want to change the sort order.
 ![OrderBy clause](https://github.com/karinebosch/CAML-Designer/blob/main/Images/cd2013-orderby.png)
 
+While you are building the sort order by clicking around, you will see your CAML query evoluate at the bottom of the screen. When in first instance the Last Name field is added, the CAML looks like the following:
 
+`<OrderBy>`
+  `<FieldRef Name='Title' />`
+`</OrderBy>`
+While the available list fields are displayed with their display name, the internal name of the field is used to build the OrderBy clause.
+
+If no sort order is specified, the result set will be ordered in ascending order.
+
+Select a second field from the left panel if you want to sort on more than one field. Your CAML query will immediately change as follows:
+
+`<OrderBy>`
+  `<FieldRef Name='Title' />`
+  `<FieldRef Name='Company' /> `
+`</OrderBy>`
+If you want to sort in descending order, click on the image next to the field name in the right panel and your CAML will look like this:
+
+`<OrderBy>`
+  `<FieldRef Name='Title' />`
+  `<FieldRef Name='Company' Ascending='FALSE'/> `
+`</OrderBy>`
+
+If you want to remove a field from the order by clause, drag it back to the left panel.
+
+You can also change the order of the selected fields, you could for example drag and drop the Company tile to the top of the list; the CAML snippets will automatically be updated.
+
+Unlike the CAML Designer for 2010, the query is not constantly executed to show you the results of the query you are building. Whe removed this functionality because a lot of developers encountered performance problems. If you want to see the result of your query, you can click the Execute button at the top right corner of the screen:
+![Execute button](https://github.com/karinebosch/CAML-Designer/blob/main/Images/cd2013-execute-button1.png)
