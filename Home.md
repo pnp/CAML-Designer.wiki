@@ -144,8 +144,123 @@ If you need to pass your CAML query throught the plain old lists.asmx web servic
 `XmlNode queryOptionsNode = doc.CreateElement("QueryOptions");`
 `System.Xml.XmlNode items = listsWS.GetListItems("Tests", null, queryNode, viewfieldsNode, null, queryOptionsNode, null);`
 
+## The ViewFields clause
+When you execute a query, the result set contains by default all the fields from the default view, plus a number of system columns like ID, Created, and Modified.
 
+If you need only a limited set of columns returned in your result set, you will have to define a **ViewFields** clause.
 
+![ViewFields clause](https://github.com/karinebosch/CAML-Designer/blob/main/Images/cd2013-viewfields.png)
 
+If you want to remove a field from the ViewFields clause, drag it back to the left panel.
 
+You can also change the order of the selected fields, you could for example drag and drop the Job Title tile to the top of the list, it will automatically change the CAML snippets.
+
+Your CAML query looks like the following:
+
+`<ViewFields>`
+    `<FieldRef Name='Title' />`
+    `<FieldRef Name='FirstName' />`
+    `<FieldRef Name='Company' />    `
+`</ViewFields>`
+
+## The Where clause
+To avoid the retrieval of all the list items in a list or document library, you can filter data by defining a Where clause. Constructing a Where clause in CAML can be rather complex, especially in cases where you need more than one filter.
+
+Click the Where tab on the upper panel and drag a field from the left panel to the right panel. The field control now consists of 3 parts: the field name, an operator button and a control in which you can specify a value.
+
+![Where clause](https://github.com/karinebosch/CAML-Designer/blob/main/Images/cd2013-where-clause.png)
+
+CAML contains following operators:
+* Eq: equal
+* Geq: greater than or equal
+* Gt: greatoer then
+* Leq: lower than or equal
+* Lt: lower than
+* BeginsWith
+* Contains
+* IsNull
+* IsNotNull
+* Includes (new in SharePoint 2010)
+* In (new in Sharepoint 2010)
+
+Right-click the operator button if you want to change the operator.
+
+![Change operator in where clause](https://github.com/karinebosch/CAML-Designer/blob/main/Images/cd2013-change-operator.png)
+
+## The QueryOptions clause
+Executing a query is not only about CAML. When working with the SPQuery object in the server model, you can set different properties to influence the returned list items. When working with the SharePoint web services, these options are translated into CAML and are part of the QueryOptions element.
+
+> **Remark**: Not all query options work with REST snippets. I’ll mention each time what works and what not.
+
+### Include mandatory columns
+
+When specifying a ViewFields clause, only values for these fields are returned, together with a few system columns like ID, Created and Modified. You can also indicate that you want to have the required fields returned too in the resultset. You can do this by setting the **IncludeMandatoryColumns** to true.
+
+In the CAML panel you will see an additional <QueryOptions> node.
+
+![Include mandatory columns](https://github.com/karinebosch/CAML-Designer/blob/main/Images/queryoptions-includemandatorycolumns.png)
+
+But in the server object model, this information must be passed by setting the **IncludeMandatoryColumns** property to true:
+
+`SPList spList = spWeb.Lists.TryGetList("Tests"); `
+`if (spList != null) `
+`{`
+    `SPQuery qry = new SPQuery();`
+    `qry.Query =    @"`
+      `<Where>`
+         `<Lt>`
+            `<FieldRef Name='StartDate' /> `
+            `<Value Type='DateTime' IncludeTimeValue='TRUE'>2012-05-15T10:30:00Z</Value>`
+         `</Lt>`
+      `</Where>";`
+    `qry.ViewFields = "<FieldRef Name="Title" /><FieldRef Name="StartDate" /><FieldRef Name="Countries" />"; `
+    `qry.IncludeMandatoryColumns = true;`
+    `SPListItemCollection listItems = spList.GetItems(qry); `
+`}`
+
+If you need to use the **lists.asmx** web service to execute your CAML query, you have to pass a **QueryOptions** node:
+
+`System.Xml.XmlDocument doc = new System.Xml.XmlDocument();`
+ `XmlNode queryNode = doc.CreateElement("Query");`
+ `queryNode.InnerXml = "<Where><Lt><FieldRef Name='StartDate' />"`
+   `+ "<Value Type='DateTime' IncludeTimeValue='TRUE'>2012-05-15T10:30:00Z</Value></Lt></Where>";`
+
+`XmlNode viewfieldsNode = doc.CreateElement("ViewFields");`
+`viewfieldsNode.InnerXml = "<FieldRef Name='Title' /><FieldRef Name='StartDate' /><FieldRef Name='Countries' />"; `
+
+`XmlNode queryOptionsNode = doc.CreateElement("QueryOptions");`
+`queryOptionsNode.InnerXml = "<IncludeMandatoryColumns>True</IncludeMandatoryColumns>"; `
+
+`System.Xml.XmlNode items = listsWS.GetListItems("Tests", null, queryNode, viewfieldsNode, null, queryOptionsNode, null);`
+
+> **Remark**: this options doesn’t seem to work with the Client Object model and with REST.
+
+### Row Limit
+
+Another query option is the row limit. It can be used to limit the number of rows returned in the result set.
+
+![Row limit](https://github.com/karinebosch/CAML-Designer/blob/main/Images/cd2013-rowlimit.png)
+
+### Files and folder options
+
+There are also a number of query options for working with files and folders in a document library. A folder is a special list item on a list or document library. If you execute a standard CAML query you will end up with all fiels and folders from the root folder. In my case, this is the content of the root folder of my Shared Documents library:
+
+![all files in rootfolder](https://github.com/karinebosch/CAML-Designer/blob/main/Images/cd2013-all-files-and-folders-in-rootfolder.png)
+
+The user interface of the CAML Designer gives you a wide range of options that you can configure.
+
+![query options for files and folders](https://github.com/karinebosch/CAML-Designer/blob/main/Images/cd2013-all-files-and-folders-query-options.png)
+
+To get files and folders from the root and its sub folders with CAML, you can set the ViewAttributes property. This property is not translated in REST because a standard REST request already returns files and folders from the whole folder structure of the queried document library. As this property works as before, I refer to my article [CAML Designer for SharePoint 2010](https://karinebosch.wordpress.com/my-articles/caml-designer/) for more details.
+
+But you can also query a sub folder of a document library. The CAML Designer offers an option where you can fill out the folder on which you want to query:
+
+![query options - specific folder](https://github.com/karinebosch/CAML-Designer/blob/main/Images/cd2013-queroptions-specific-folder.png)
+
+You can also specify if you want to return:
+* files and folders
+* only files
+* only folders
+
+Every setting has an impact on the CAML query.
 
