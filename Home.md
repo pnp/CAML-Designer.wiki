@@ -105,5 +105,46 @@ If you want to remove a field from the order by clause, drag it back to the left
 
 You can also change the order of the selected fields, you could for example drag and drop the Company tile to the top of the list; the CAML snippets will automatically be updated.
 
-Unlike the CAML Designer for 2010, the query is not constantly executed to show you the results of the query you are building. Whe removed this functionality because a lot of developers encountered performance problems. If you want to see the result of your query, you can click the Execute button at the top right corner of the screen:
+The query is not constantly executed whenever you click somewhere to show you the results of the query you are building. If you want to see the result of your query, you can click the Execute button at the top right corner of the screen:
+
 ![Execute button](https://github.com/karinebosch/CAML-Designer/blob/main/Images/cd2013-execute-button1.png)
+
+Or click the Test tab next to the Query Options tab:
+
+![test tab](https://github.com/karinebosch/CAML-Designer/blob/main/Images/cd2013-test-tab.png)
+
+Your results will be displayed in a grid:
+
+![order by test results](https://github.com/karinebosch/CAML-Designer/blob/main/Images/cd2013-orderby-results1.png)
+
+The **Test** tab displays also a label that indicates the number of rows that are returned by the result set. Once the number becomes visible, you know that the retrieval has finished. This is handy when your query does not return a result and no grid becomes visible. The number zero will indicate that the query is finished but that no results have been found.
+
+In the bottom pane you can inspect the CAML query and the different code snippets. By default the CAML tab is activated. Click the other tabs to inspect the different code snippets.
+
+![code snippets](https://github.com/karinebosch/CAML-Designer/blob/main/Images/cd2013-code-snippets.png)
+
+For REST snippets, you can choose if the results must be returned in JSON format or in ATOM format:
+
+![REST code snippet](https://github.com/karinebosch/CAML-Designer/blob/main/Images/cd2013-code-snippet-rest.png)
+
+The difference lays in the way the results are returned in the response. If you sent your request for json, the results are returned as follows:
+
+![json response](https://github.com/karinebosch/CAML-Designer/blob/main/Images/cd2013-rest-json-response.png)
+
+If you sent your request for atom, the results are returned as follows:
+
+![Atom response](https://github.com/karinebosch/CAML-Designer/blob/main/Images/cd2013-rest-atom-response.png)
+
+If you need to pass your CAML query throught the plain old lists.asmx web service, you can use the following code snippet:
+
+System.Xml.XmlDocument doc = new System.Xml.XmlDocument(); 
+XmlNode queryNode = doc.CreateElement("Query");
+queryNode.InnerXml = "<OrderBy><FieldRef Name="Title" /><FieldRef Name="Company" Ascending="FALSE" /></OrderBy>"; 
+XmlNode viewfieldsNode = doc.CreateElement("ViewFields"); 
+XmlNode queryOptionsNode = doc.CreateElement("QueryOptions");
+System.Xml.XmlNode items = listsWS.GetListItems("Tests", null, queryNode, viewfieldsNode, null, queryOptionsNode, null);
+
+
+
+
+
