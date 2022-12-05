@@ -137,8 +137,13 @@ If you sent your request for atom, the results are returned as follows:
 
 If you need to pass your CAML query throught the plain old lists.asmx web service, you can use the following code snippet:
 
-System.Xml.XmlDocument doc = new System.Xml.XmlDocument();
-XmlNode queryNode = doc.CreateElement("Query");
+`System.Xml.XmlDocument doc = new System.Xml.XmlDocument();`
+`XmlNode queryNode = doc.CreateElement("Query");`
+`queryNode.InnerXml = "<OrderBy><FieldRef Name="Title" /><FieldRef Name="Company" Ascending="FALSE" /></OrderBy>"; `
+`XmlNode viewfieldsNode = doc.CreateElement("ViewFields"); `
+`XmlNode queryOptionsNode = doc.CreateElement("QueryOptions");`
+`System.Xml.XmlNode items = listsWS.GetListItems("Tests", null, queryNode, viewfieldsNode, null, queryOptionsNode, null);`
+
 
 
 
