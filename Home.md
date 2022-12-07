@@ -19,7 +19,7 @@ This will open the connection form. Fill out the URL to your SharePoint site.
 
 If you choose SharePoint 2016, SharePoint 2013 or SharePoint Online, you will connect through the Client Object model. If you choose an older version of SharePoint you will connect through the Web Services of SharePoint. You can choose to connect with your current credentials, or with another username and password.
 
-If you click the O365 button, you will have to fill out a username and password to be able to connect.
+If you click the O365 button, you will be redirected to log on via web login. This makes it possible to log on using MFA.
 
 ![Connection form](https://github.com/karinebosch/CAML-Designer/blob/main/Images/Connection%20form.png)
 
