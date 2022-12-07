@@ -15,13 +15,15 @@ This is the start screen:
 Click on the connection button in the right upper corner of the form:
 ![Caml Designer - Menu bar](https://github.com/karinebosch/CAML-Designer/blob/main/Images/Caml%20Designer%20-%20menu%20bar.png)
 
-This will open the connection form. Fill out the URL to your SharePoint site.
-
-If you choose SharePoint 2016, SharePoint 2013 or SharePoint Online, you will connect through the Client Object model. If you choose an older version of SharePoint you will connect through the Web Services of SharePoint. You can choose to connect with your current credentials, or with another username and password.
-
-If you click the O365 button, you will be redirected to log on via web login. This makes it possible to log on using MFA.
+This will open the connection form. 
 
 ![Connection form](https://github.com/karinebosch/CAML-Designer/blob/main/Images/Connection%20form.png)
+
+Fill out the URL to your SharePoint site.
+
+If you choose SharePoint 2019, SharePoint 2016, SharePoint 2013 or SharePoint Online, you will connect through the Client Object model. If you choose an older version of SharePoint you will connect through the Web Services of SharePoint. You can choose to connect with your current credentials, or with another username and password.
+
+If you click the O365 button, you will be redirected to log on via web login. This makes it possible to log on using MFA.
 
 When you enter a URL, a small pre-check is done. If you entered a wrong URL, meaning a URL that can’t be found by the CAML Designer, you get following error message:
 ![invalid URL](https://github.com/karinebosch/CAML-Designer/blob/main/Images/error%20-%20invalid%20URL.png)
